@@ -67,7 +67,8 @@ export async function processFrontMatter(
 				timestampEditors.delete(editor);
 			}
 			await view.save();
-			return;
+			if (editor.getValue() !== content) return;
+			break;
 		}
 	}
 	await app.fileManager.processFrontMatter(file, update);

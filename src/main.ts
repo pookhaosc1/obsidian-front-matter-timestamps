@@ -11,7 +11,7 @@ import {
 	getComparableContent,
 	getFileContent,
 	processFrontMatter,
-	timestampHistoryExtension,
+	timestampTransactionFilter,
 } from "./utils";
 import { FrontMatterTimestampsSettingTab } from "./settings-tab";
 
@@ -76,7 +76,7 @@ export default class FrontMatterTimestampsPlugin extends Plugin {
 	async onload() {
 		this.unloaded = false;
 		await this.loadSettings();
-		this.registerEditorExtension(timestampHistoryExtension);
+		this.registerEditorExtension(timestampTransactionFilter);
 
 		this.addSettingTab(new FrontMatterTimestampsSettingTab(this.app, this));
 

@@ -12,15 +12,19 @@ import { EditorState, Transaction } from "@codemirror/state";
 
 const timestampEditors = new WeakSet<Editor>();
 
-export const timestampHistoryExtension = EditorState.transactionExtender.of(
+export const timestampTransactionFilter = EditorState.transactionFilter.of(
 	(transaction) => {
+		if (!transaction.docChanged) return transaction;
 		const editor = transaction.startState.field(
 			editorInfoField,
 			false,
 		)?.editor;
-		return editor && timestampEditors.has(editor)
-			? { annotations: Transaction.addToHistory.of(false) }
-			: null;
+		if (!editor || !timestampEditors.has(editor)) return transaction;
+
+		return [
+			{ ...transaction, scrollIntoView: false },
+			{ annotations: Transaction.addToHistory.of(false) },
+		];
 	},
 );
 
